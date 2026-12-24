@@ -2,5 +2,9 @@
   "name": "erica-silver-portfolio",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "ericasilver.com", "custom_domain": true },
+    { "pattern": "www.ericasilver.com", "custom_domain": true }
+  ],
   "previews": {}
 }
