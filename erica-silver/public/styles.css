@@ -47,7 +47,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   column-gap: min(1.6667vw, 24px);
   font-family: var(--sans);
 }
-.head { padding-bottom: 288px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.head { padding-bottom: 288px; font-size: 13px; line-height: 22px; font-variant-numeric: tabular-nums; }
 h1 { margin: 0; font: inherit; }
 .foot { margin-top: 96px; padding-top: 23px; border-top: 1px solid var(--ink); font-size: 12px; }
 .foot span:first-child { grid-column: span 2; }
@@ -112,7 +112,7 @@ h1 { margin: 0; font: inherit; }
    and sections 02 to 05 zigzag. --n is the height in lines. */
 @media screen and (max-width: 1279px) {
   .page { max-width: 528px; padding: 48px 24px 24px; }
-  .head { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; padding-bottom: min(12.3vw, 64px); font-size: min(14px, 3.7vw); }
+  .head { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; padding-bottom: min(12.3vw, 64px); font-size: min(13px, 3.4vw); }
   .roles, .contact { grid-column: 1 / -1; }
   .contact { display: grid; grid-template-columns: subgrid; justify-items: start; }
   .contact br { display: none; }
