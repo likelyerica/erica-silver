@@ -103,8 +103,19 @@ h1 { margin: 0; font: inherit; }
   .s6 { float: right; clear: right; width: 31.986%; shape-outside: polygon(100% 0%, 52.21% 0.00%, 100.00% 85.71%, 0.00% 100.00%, 100% 100%); }
 }
 
-/* Tablet and small laptop: one straight column. Below 1280px the web layout's text would be too small. */
-@media screen and (max-width: 1279px) {
+/* Small laptop: essay in one column, third column still leans. The web layout's text would be too small here. */
+@media screen and (min-width: 1000px) and (max-width: 1279px) {
+  .cols { font-size: 1.65vw; }
+  .rest { columns: 1; }
+  .lab { margin-top: 2.31vw; font-size: max(.6em, 11px); line-height: 2.31vw; }
+  .leg-1 .lab { margin-top: 0; }
+  .s1, .s2 { display: block; width: 44%; height: calc(46 * 1.4em); }
+  .s1 { float: left; shape-outside: polygon(0 0, 100% 100%, 0 100%); }
+  .s2 { float: right; shape-outside: polygon(0 0, 100% 0, 100% 100%); }
+}
+
+/* Tablet: one straight column */
+@media screen and (max-width: 999px) {
   .page { padding: 48px 24px 24px; }
   .head, .cols, .foot { grid-template-columns: minmax(0, 1fr); }
   .head { row-gap: 24px; padding-bottom: 72px; }

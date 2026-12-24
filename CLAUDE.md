@@ -14,23 +14,25 @@ Merging to `main` deploys the site.
 | Window width | Layout |
 |---|---|
 | 1280px and up | Large opening sentence over two columns, plus a third column that leans from top left to bottom right |
-| 601 to 1279px | One straight column |
+| 1000 to 1279px | Essay in one column on the left; the third column still leans on the right |
+| 601 to 999px | One straight column |
 | 600px and down | One column; the first two paragraphs and sections 02 to 05 zigzag |
 | Print | One Letter page, without the clock |
 
 - The web layout starts at 1280px on purpose. Its text scales with the window, and at 1024px it fell to 13.5px with 8px section labels. Do not lower the breakpoint without solving that.
-- In the web layout, section labels are at least 11px and each takes exactly one text line. Their `line-height` and `margin-top` are 1.4 times the `.cols` font size, so change them together.
+- The 1000 to 1279px layout exists so the right side does not look empty when the window narrows. Its two shape floats are 46 lines tall, to match the text.
+- From 1000px up, section labels are at least 11px and each takes exactly one text line. Their `line-height` and `margin-top` are 1.4 times the `.cols` font size, so change them together.
 - The columns are fitted line by line with `shape-outside` floats. After changing copy, fonts or sizes, check the shapes and refit them if needed. `.tower` is 42 lines tall, and `--n` is each zigzag's height in lines.
 
 ## Checking a change
 
-Serve `erica-silver/public` over HTTP (font and style paths start with `/`) and look at it at 390, 600, 601, 768, 1279, 1280, 1440 and 1920px:
+Serve `erica-silver/public` over HTTP (font and style paths start with `/`) and look at it at 390, 600, 601, 768, 999, 1000, 1279, 1280, 1440 and 1920px:
 
 - no sideways scrolling
-- the third column still leans and ends inside `.tower`
+- the third column still leans, and from 1280px up it ends inside `.tower`
 - axe reports no violations
 
-axe marks color contrast as "needs review" at 390px and from 1280px up, because the empty shape floats sit over the text. The background is plain white: `#111` is about 18.9:1 and `#e30613` about 4.9:1, both above the 4.5:1 minimum.
+axe marks color contrast as "needs review" at 390px and from 1000px up, because the empty shape floats sit over the text. The background is plain white: `#111` is about 18.9:1 and `#e30613` about 4.9:1, both above the 4.5:1 minimum.
 
-Last checked December 2026 in Chromium only: no axe violations at 390, 768, 1024, 1279, 1280 and 1440px. Safari, Firefox, screen readers and keyboard use have not been tested.
+Last checked December 2026 in Chromium only: no axe violations at 390, 768, 1000, 1120, 1279, 1280 and 1440px. Safari, Firefox, screen readers and keyboard use have not been tested.
 
