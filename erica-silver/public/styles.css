@@ -111,17 +111,18 @@ h1 { margin: 0; font: inherit; }
 /* Mobile design, used for every window below the web layout: one column where the first two paragraphs
    and sections 02 to 05 zigzag. --n is the height in lines. */
 @media screen and (max-width: 1279px) {
-  .page { max-width: 528px; padding: 48px 24px 24px; }
+  .page { max-width: 501.33px; padding: 48px 24px 24px; }
   .head { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; padding-bottom: min(12.3vw, 64px); font-size: min(13px, 3.4vw); }
   .roles, .contact { grid-column: 1 / -1; }
   .contact { display: grid; grid-template-columns: subgrid; justify-items: start; }
   .contact br { display: none; }
   .cols, .foot { grid-template-columns: minmax(0, 1fr); }
   .foot span:first-child { grid-column: auto; }
-  .cols { font-size: 18px; line-height: 1.42105; }
+  .cols { font-size: 17px; line-height: 1.42105; }
   .lead { margin-bottom: 1.65em; font-size: 1.48571em; line-height: 1.2; letter-spacing: -.01em; font-variation-settings: "opsz" 26; }
   .rest { columns: 1; }
-  .lab { margin-top: 2.07239em; font-size: .68571em; line-height: 2.07239; }
+  /* 11px labels that take one text line (1.42105 x the .cols font size) */
+  .lab { margin-top: 24.158px; font-size: 11px; line-height: 24.158px; }
   .leg section:first-of-type .lab { margin-top: 0; }
 
   .zz, .leg { display: flow-root; }
@@ -140,11 +141,11 @@ h1 { margin: 0; font: inherit; }
   .leg-2 .zr { shape-outside: polygon(100% 0, 100% 100%, 0 100%); }
 }
 
-/* Phone: the same design, scaled with the screen so line breaks stay the same */
-@media screen and (max-width: 528px) {
-  .page { padding-inline: 6.15385vw; }
-  .cols { font-size: 4.26vw; }
-  .lab { margin-top: 1.97368em; font-size: .72em; line-height: 1.97368; }
+/* Phone: the same design. Column and text scale together up to 17px text, so line breaks stay the same. */
+@media screen and (max-width: 501px) {
+  .page { max-width: 399.06px; padding-inline: min(6.15385vw, 24.557px); }
+  .cols { font-size: min(4.26vw, 17px); }
+  .lab { margin-top: min(6.05367vw, 24.158px); line-height: min(6.05367vw, 24.158px); }
   .zz { --n: 31; }
   .leg-1 { --n: 13; }
   .leg-2, .leg-3 { --n: 15; }
