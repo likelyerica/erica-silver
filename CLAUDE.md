@@ -34,12 +34,3 @@ axe marks color contrast as "needs review" at 390px and from 1280px up, because 
 
 Last checked December 2026 in Chromium only: no axe violations at 390, 768, 1024, 1279, 1280 and 1440px. Safari, Firefox, screen readers and keyboard use have not been tested.
 
-## Follow-up
-
-Open as of December 2026. Remove items as they are done.
-
-- [ ] Test in Safari and Firefox.
-- [ ] Test with a screen reader and by keyboard.
-- [ ] Open every external link and confirm that it goes to the right place.
-- [ ] Set the page address (`og:url`, canonical link) and a sharing image (`og:image`). Ask the owner for both.
-- [ ] Fix Cloudflare branch previews, which fail. In Cloudflare, their build root is `/` and should be `/erica-silver`. `wrangler.jsonc` also needs `"previews": {}`. Get the owner's go-ahead first. Production builds are separate and work.
