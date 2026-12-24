@@ -35,6 +35,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .page {
   box-sizing: border-box;
   max-width: 1440px;
+  margin-inline: auto;
   padding: 48px min(3.3333vw, 48px) 24px;
   font: 18px/24px var(--serif);
 }
@@ -46,7 +47,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   column-gap: min(1.6667vw, 24px);
   font-family: var(--sans);
 }
-.head { padding-bottom: 288px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.head { padding-bottom: 288px; font-size: 13px; line-height: 22px; font-variant-numeric: tabular-nums; }
 h1 { margin: 0; font: inherit; }
 .foot { margin-top: 96px; padding-top: 23px; border-top: 1px solid var(--ink); font-size: 12px; }
 .foot span:first-child { grid-column: span 2; }
@@ -90,12 +91,16 @@ h1 { margin: 0; font: inherit; }
 
 /* Web: third column leans from top left to bottom right */
 @media screen and (min-width: 1280px) {
-  /* Labels stay at least 11px while still taking one text line (1.4 x the .cols font size). */
-  .lab { margin-top: min(1.84722vw, 26.6px); font-size: max(.6em, 11px); line-height: min(1.84722vw, 26.6px); }
+  /* Page, gaps and text all scale together, so the fitted line breaks stay the same. */
+  .page { width: 94.7368vw; max-width: 1364.21px; padding-inline: min(3.15789vw, 45.4737px); }
+  .cols { column-gap: min(1.57895vw, 22.7368px); font-size: min(1.25vw, 18px); }
+  .rest { column-gap: min(1.57895vw, 22.7368px); }
+  /* 11px labels that take one text line (1.4 x the .cols font size) */
+  .lab { margin-top: min(1.75vw, 25.2px); font-size: 11px; line-height: min(1.75vw, 25.2px); }
   .tower { height: calc(42 * 1.4em); }
   .leg-1 .lab { margin-top: 0; }
   .shape { display: block; height: 19.6em; }
-  .s1 { float: left; clear: left; width: 30.043%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 14.29%, 50.88% 100.00%, 0% 100%); }
+  .s1 { float: left; clear: left; width: 30.043%; shape-outside: polygon(0% 0%, 94.00% 0.00%, 0.00% 14.29%, 50.88% 100.00%, 0% 100%); }
   .s2 { float: right; clear: right; width: 50.957%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 5.00% 14.29%, 35.00% 100.00%, 100% 100%); }
   .s3 { float: left; clear: left; width: 33.122%; shape-outside: polygon(0% 0%, 46.15% 0.00%, 100.00% 100.00%, 0% 100%); }
   .s4 { float: right; clear: right; width: 33.122%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 53.85% 100.00%, 100% 100%); }
@@ -103,36 +108,29 @@ h1 { margin: 0; font: inherit; }
   .s6 { float: right; clear: right; width: 31.986%; shape-outside: polygon(100% 0%, 52.21% 0.00%, 100.00% 85.71%, 0.00% 100.00%, 100% 100%); }
 }
 
-/* Tablet and small laptop: one straight column. Below 1280px the web layout's text would be too small. */
+/* Mobile design, used for every window below the web layout: one column where the first two paragraphs
+   and sections 02 to 05 zigzag. --n is the height in lines. */
 @media screen and (max-width: 1279px) {
-  .page { padding: 48px 24px 24px; }
-  .head, .cols, .foot { grid-template-columns: minmax(0, 1fr); }
-  .head { row-gap: 24px; padding-bottom: 72px; }
-  .foot span:first-child { grid-column: auto; }
-  .cols { max-width: 560px; font-size: 20px; line-height: 28px; }
-  .lead { margin-bottom: 28px; font-size: 28px; line-height: 35px; }
-  .rest { columns: 1; }
-  .lab { margin-top: 28px; font-size: 12px; line-height: 28px; }
-}
-
-/* Phone: first two paragraphs and sections 02 to 05 zigzag. --n is the height in lines. */
-@media screen and (max-width: 600px) {
-  .page { padding-inline: 6.15385vw; }
-  .head { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 12.3vw; font-size: min(14px, 3.7vw); }
+  .page { max-width: 501.33px; padding: 48px 24px 24px; }
+  .head { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; padding-bottom: min(12.3vw, 64px); font-size: min(13px, 3.4vw); }
   .roles, .contact { grid-column: 1 / -1; }
   .contact { display: grid; grid-template-columns: subgrid; justify-items: start; }
   .contact br { display: none; }
-  .cols { font-size: 4.48718vw; line-height: 1.42105; }
-  .lead { margin-bottom: 11vw; font-size: 6.66667vw; line-height: 1.2; letter-spacing: -.01em; font-variation-settings: "opsz" 26; }
-  .lab { margin-top: 2.07239em; font-size: 3.0769vw; line-height: 2.07239; }
+  .cols, .foot { grid-template-columns: minmax(0, 1fr); }
+  .foot span:first-child { grid-column: auto; }
+  .cols { font-size: 17px; line-height: 1.42105; }
+  .lead { margin-bottom: 1.65em; font-size: 1.48571em; line-height: 1.2; letter-spacing: -.01em; font-variation-settings: "opsz" 26; }
+  .rest { columns: 1; }
+  /* 11px labels that take one text line (1.42105 x the .cols font size) */
+  .lab { margin-top: 24.158px; font-size: 11px; line-height: 24.158px; }
   .leg section:first-of-type .lab { margin-top: 0; }
 
   .zz, .leg { display: flow-root; }
   .leg { margin-top: 1.42105em; }
-  .zz { --n: 32; }
-  .leg-1 { --n: 14; }
-  .leg-2, .leg-3 { --n: 15; }
-  .zl, .zr { display: block; width: 17vw; height: calc(var(--n) * 1.42105em); }
+  .zz { --n: 25; }
+  .leg-1 { --n: 10; }
+  .leg-2, .leg-3 { --n: 12; }
+  .zl, .zr { display: block; width: 19.4%; height: calc(var(--n) * 1.42105em); }
   .zl { float: left; }
   .zr { float: right; }
   .zz .zl { shape-outside: polygon(0 0, 100% 25%, 0 50%, 100% 75%, 0 100%); }
@@ -141,6 +139,16 @@ h1 { margin: 0; font: inherit; }
   .leg .zr { shape-outside: polygon(0 0, 100% 0, 100% 100%); }
   .leg-2 .zl { shape-outside: polygon(0 0, 100% 0, 0 100%); }
   .leg-2 .zr { shape-outside: polygon(100% 0, 100% 100%, 0 100%); }
+}
+
+/* Phone: the same design. Column and text scale together up to 17px text, so line breaks stay the same. */
+@media screen and (max-width: 501px) {
+  .page { max-width: 399.06px; padding-inline: min(6.15385vw, 24.557px); }
+  .cols { font-size: min(4.26vw, 17px); }
+  .lab { margin-top: min(6.05367vw, 24.158px); line-height: min(6.05367vw, 24.158px); }
+  .zz { --n: 31; }
+  .leg-1 { --n: 13; }
+  .leg-2, .leg-3 { --n: 15; }
 }
 
 @media print {

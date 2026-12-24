@@ -5,5 +5,6 @@
   "routes": [
     { "pattern": "ericasilver.com", "custom_domain": true },
     { "pattern": "www.ericasilver.com", "custom_domain": true }
-  ]
+  ],
+  "previews": {}
 }
