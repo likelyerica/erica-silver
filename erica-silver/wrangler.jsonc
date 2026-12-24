@@ -2,6 +2,8 @@
   "name": "erica-silver-portfolio",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public" },
+  // Adding routes turns the workers.dev address off unless this is set.
+  "workers_dev": true,
   "routes": [
     { "pattern": "ericasilver.com", "custom_domain": true },
     { "pattern": "www.ericasilver.com", "custom_domain": true }
