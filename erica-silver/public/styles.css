@@ -89,7 +89,9 @@ h1 { margin: 0; font: inherit; }
 .shape, .zl, .zr { display: none; }
 
 /* Web: third column leans from top left to bottom right */
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1280px) {
+  /* Labels stay at least 11px while still taking one text line (1.4 x the .cols font size). */
+  .lab { margin-top: min(1.84722vw, 26.6px); font-size: max(.6em, 11px); line-height: min(1.84722vw, 26.6px); }
   .tower { height: calc(42 * 1.4em); }
   .leg-1 .lab { margin-top: 0; }
   .shape { display: block; height: 19.6em; }
@@ -101,8 +103,8 @@ h1 { margin: 0; font: inherit; }
   .s6 { float: right; clear: right; width: 31.986%; shape-outside: polygon(100% 0%, 52.21% 0.00%, 100.00% 85.71%, 0.00% 100.00%, 100% 100%); }
 }
 
-/* Tablet: one straight column */
-@media screen and (max-width: 1023px) {
+/* Tablet and small laptop: one straight column. Below 1280px the web layout's text would be too small. */
+@media screen and (max-width: 1279px) {
   .page { padding: 48px 24px 24px; }
   .head, .cols, .foot { grid-template-columns: minmax(0, 1fr); }
   .head { row-gap: 24px; padding-bottom: 72px; }
