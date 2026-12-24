@@ -15,10 +15,11 @@ Merging to `main` deploys the site.
 |---|---|
 | 1280px and up | Large opening sentence over two columns, plus a third column that leans from top left to bottom right |
 | 1000 to 1279px | Essay in one column on the left; the third column still leans on the right |
-| 601 to 999px | One straight column |
+| 601 to 999px | One straight column, 560px wide at most |
 | 600px and down | One column; the first two paragraphs and sections 02 to 05 zigzag |
 | Print | One Letter page, without the clock |
 
+- The page is centered: 1440px wide at most, or 608px in the one-column layout, including side padding.
 - The web layout starts at 1280px on purpose. Its text scales with the window, and at 1024px it fell to 13.5px with 8px section labels. Do not lower the breakpoint without solving that.
 - The 1000 to 1279px layout exists so the right side does not look empty when the window narrows. Its two shape floats are 46 lines tall, to match the text.
 - From 1000px up, section labels are at least 11px and each takes exactly one text line. Their `line-height` and `margin-top` are 1.4 times the `.cols` font size, so change them together.
@@ -29,6 +30,7 @@ Merging to `main` deploys the site.
 Serve `erica-silver/public` over HTTP (font and style paths start with `/`) and look at it at 390, 600, 601, 768, 999, 1000, 1279, 1280, 1440 and 1920px:
 
 - no sideways scrolling
+- equal space on the left and right
 - the third column still leans, and from 1280px up it ends inside `.tower`
 - axe reports no violations
 
