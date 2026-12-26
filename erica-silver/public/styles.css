@@ -97,15 +97,15 @@ h1 { margin: 0; font: inherit; }
   .rest { column-gap: min(1.57895vw, 22.7368px); }
   /* 11px labels that take one text line (1.4 x the .cols font size) */
   .lab { margin-top: min(1.75vw, 25.2px); font-size: 11px; line-height: min(1.75vw, 25.2px); }
-  .tower { height: calc(42 * 1.4em); }
+  .tower { height: calc(38 * 1.4em); }
   .leg-1 .lab { margin-top: 0; }
-  .shape { display: block; height: 19.6em; }
-  .s1 { float: left; clear: left; width: 30.043%; shape-outside: polygon(0% 0%, 94.00% 0.00%, 0.00% 14.29%, 50.88% 100.00%, 0% 100%); }
-  .s2 { float: right; clear: right; width: 50.957%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 5.00% 14.29%, 35.00% 100.00%, 100% 100%); }
-  .s3 { float: left; clear: left; width: 33.122%; shape-outside: polygon(0% 0%, 46.15% 0.00%, 100.00% 100.00%, 0% 100%); }
-  .s4 { float: right; clear: right; width: 33.122%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 53.85% 100.00%, 100% 100%); }
-  .s5 { float: left; clear: left; width: 50.957%; shape-outside: polygon(0% 0%, 65.00% 0.00%, 95.00% 85.71%, 100.00% 100.00%, 0% 100%); }
-  .s6 { float: right; clear: right; width: 31.986%; shape-outside: polygon(100% 0%, 52.21% 0.00%, 100.00% 85.71%, 0.00% 100.00%, 100% 100%); }
+  .shape { display: block; height: 18.2em; }
+  .s1 { float: left; clear: left; width: 34.364%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 15.38%, 38.80% 100.00%, 0% 100%); }
+  .s2 { float: right; clear: right; width: 43.636%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 5.56% 15.38%, 36.11% 100.00%, 100% 100%); }
+  .s3 { float: left; clear: left; height: 16.8em; width: 27.879%; shape-outside: polygon(0% 0%, 47.83% 0.00%, 100.00% 100.00%, 0% 100%); }
+  .s4 { float: right; clear: right; height: 16.8em; width: 27.879%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 52.17% 100.00%, 100% 100%); }
+  .s5 { float: left; clear: left; width: 43.636%; shape-outside: polygon(0% 0%, 63.89% 0.00%, 94.44% 84.62%, 100.00% 100.00%, 0% 100%); }
+  .s6 { float: right; clear: right; width: 36.448%; shape-outside: polygon(100% 0%, 63.42% 0.00%, 100.00% 84.62%, 0.00% 100.00%, 100% 100%); }
 }
 
 /* Mobile design, used for every window below the web layout: one column where the first two paragraphs
@@ -127,7 +127,7 @@ h1 { margin: 0; font: inherit; }
 
   .zz, .leg { display: flow-root; }
   .leg { margin-top: 1.42105em; }
-  .zz { --n: 25; }
+  .zz { --n: 28; }
   .leg-1 { --n: 10; }
   .leg-2, .leg-3 { --n: 12; }
   .zl, .zr { display: block; width: 19.4%; height: calc(var(--n) * 1.42105em); }
@@ -146,7 +146,8 @@ h1 { margin: 0; font: inherit; }
   .page { max-width: 399.06px; padding-inline: min(6.15385vw, 24.557px); }
   .cols { font-size: min(4.26vw, 17px); }
   .lab { margin-top: min(6.05367vw, 24.158px); line-height: min(6.05367vw, 24.158px); }
-  .zz { --n: 31; }
+  .zz { --n: 35; }
+  .zz .zl, .zz .zr { width: 20%; }
   .leg-1 { --n: 13; }
   .leg-2, .leg-3 { --n: 15; }
 }
