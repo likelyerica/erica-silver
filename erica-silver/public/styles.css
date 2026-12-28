@@ -29,7 +29,7 @@ body { margin: 0; background: #fff; color: var(--ink); -webkit-text-size-adjust:
 p { margin: 0; }
 .in { text-indent: 1em; }
 
-a, h1 { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .page {
