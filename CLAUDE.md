@@ -20,10 +20,10 @@ Merging to `main` deploys the site.
 - There are two designs only, web and mobile. The owner does not want an in-between design.
 - The page is centered: about 1364px wide at most in the web layout, 501px in the mobile design, including side padding.
 - Web: page width, gaps and text all scale with the window up to 1440px, so line breaks stay the same. Body text is 16px at 1280px and 18px from 1440px. Change these values together. Do not start this layout below 1280px, because the text gets too small.
-- Web: all three columns end on the same line. The first two share 46% of the width and the third takes 54%, and the header and footer use the same column edges. If copy changes make the heights uneven, adjust this split and refit the third column.
+- Web: all three columns end within a line of each other. The first two share 45% of the width and the third takes 55%, and the header and footer use the same column edges. If copy changes make the heights uneven, adjust this split and refit the third column.
 - Web section labels are 11px and each takes exactly one text line. Their `line-height` and `margin-top` are 1.4 times the `.cols` font size.
 - Mobile: body text is 17px at most. Below about 399px it scales with the screen (16.6px at 390px). From 399 to 501px the column stops growing with the text, so the side margins widen. Labels are 11px, as on the web.
-- The columns are fitted line by line with `shape-outside` floats. After changing copy, fonts or sizes, check the shapes and refit them if needed. `.tower` is 40 lines tall, and `--n` is each zigzag's height in lines, with separate values for 501px and below.
+- The columns are fitted line by line with `shape-outside` floats. After changing copy, fonts or sizes, check the shapes and refit them if needed. `.tower` is 38 lines tall, and `--n` is each zigzag's height in lines, with separate values for 501px and below.
 
 ## Checking a change
 

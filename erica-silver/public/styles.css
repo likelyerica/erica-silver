@@ -28,7 +28,6 @@
 body { margin: 0; background: #fff; color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 p { margin: 0; }
 .in { text-indent: 1em; }
-.nb { white-space: nowrap; }
 
 a, h1 { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -94,22 +93,22 @@ h1 { margin: 0; font: inherit; }
 @media screen and (min-width: 1280px) {
   /* Page, gaps and text all scale together, so the fitted line breaks stay the same. */
   .page { --gap: min(1.57895vw, 22.7368px); width: 94.7368vw; max-width: 1364.21px; padding-inline: min(3.15789vw, 45.4737px); }
-  /* The first two columns share 46% and the third takes 54%, so all three end on the same line. */
-  .cols { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: var(--gap); font-size: min(1.25vw, 18px); }
+  /* The first two columns share 45% and the third takes 55%, so all three end within a line of each other. */
+  .cols { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); column-gap: var(--gap); font-size: min(1.25vw, 18px); }
   .rest { column-gap: var(--gap); }
   /* The same column edges as the essay */
-  .head, .foot { grid-template-columns: repeat(2, calc(23% - .73 * var(--gap))) repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  .head, .foot { grid-template-columns: repeat(2, calc(22.5% - .725 * var(--gap))) repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
   /* 11px labels that take one text line (1.4 x the .cols font size) */
   .lab { margin-top: min(1.75vw, 25.2px); font-size: 11px; line-height: min(1.75vw, 25.2px); }
-  .tower { height: calc(40 * 1.4em); }
+  .tower { height: calc(38 * 1.4em); }
   .leg-1 .lab { margin-top: 0; }
   .shape { display: block; height: 18.2em; }
-  .s1 { float: left; clear: left; width: 56.409%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 15.38%, 11.08% 100.00%, 0% 100%); }
-  .s2 { float: right; clear: right; width: 21.591%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 5.26% 15.38%, 34.21% 100.00%, 100% 100%); }
-  .s3 { float: left; clear: left; height: 19.6em; width: 14.205%; shape-outside: polygon(0% 0%, 44.00% 0.00%, 100.00% 100.00%, 0% 100%); }
-  .s4 { float: right; clear: right; height: 19.6em; width: 14.205%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 56.00% 100.00%, 100% 100%); }
-  .s5 { float: left; clear: left; width: 21.591%; shape-outside: polygon(0% 0%, 65.79% 0.00%, 94.74% 84.62%, 100.00% 100.00%, 0% 100%); }
-  .s6 { float: right; clear: right; width: 49.318%; shape-outside: polygon(100% 0%, 87.33% 0.00%, 100.00% 84.62%, 0.00% 100.00%, 100% 100%); }
+  .s1 { float: left; clear: left; width: 55.540%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 15.38%, 12.36% 100.00%, 0% 100%); }
+  .s2 { float: right; clear: right; width: 22.460%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 5.56% 15.38%, 36.11% 100.00%, 100% 100%); }
+  .s3 { float: left; clear: left; height: 16.8em; width: 14.349%; shape-outside: polygon(0% 0%, 47.83% 0.00%, 100.00% 100.00%, 0% 100%); }
+  .s4 { float: right; clear: right; height: 16.8em; width: 14.349%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 52.17% 100.00%, 100% 100%); }
+  .s5 { float: left; clear: left; width: 22.460%; shape-outside: polygon(0% 0%, 63.89% 0.00%, 94.44% 84.62%, 100.00% 100.00%, 0% 100%); }
+  .s6 { float: right; clear: right; width: 48.848%; shape-outside: polygon(100% 0%, 85.95% 0.00%, 100.00% 84.62%, 0.00% 100.00%, 100% 100%); }
 }
 
 /* Mobile design, used for every window below the web layout: one column where the first two paragraphs
@@ -131,10 +130,12 @@ h1 { margin: 0; font: inherit; }
 
   .zz, .leg { display: flow-root; }
   .leg { margin-top: 1.42105em; }
-  .zz { --n: 28; }
-  .leg-1 { --n: 26; }
-  .leg-2, .leg-3 { --n: 12; }
+  .zz { --n: 23; }
+  .leg-1 { --n: 27; }
+  .leg-2 { --n: 12; }
+  .leg-3 { --n: 10; }
   .zl, .zr { display: block; width: 19.4%; height: calc(var(--n) * 1.42105em); }
+  .zz .zl, .zz .zr { width: 20%; }
   .zl { float: left; }
   .zr { float: right; }
   .zz .zl { shape-outside: polygon(0 0, 100% 25%, 0 50%, 100% 75%, 0 100%); }
@@ -152,10 +153,10 @@ h1 { margin: 0; font: inherit; }
   .page { max-width: 399.06px; padding-inline: min(6.15385vw, 24.557px); }
   .cols { font-size: min(4.26vw, 17px); }
   .lab { margin-top: min(6.05367vw, 24.158px); line-height: min(6.05367vw, 24.158px); }
-  .zz { --n: 35; }
-  .zz .zl, .zz .zr { width: 20%; }
-  .leg-1 { --n: 34; }
-  .leg-2, .leg-3 { --n: 15; }
+  .zz { --n: 29; }
+  .leg-1 { --n: 33; }
+  .leg-2 { --n: 15; }
+  .leg-3 { --n: 12; }
 }
 
 @media print {
