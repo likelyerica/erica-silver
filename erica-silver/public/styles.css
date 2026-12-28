@@ -97,8 +97,7 @@ h1 { margin: 0; font: inherit; }
   .rest { column-gap: min(1.57895vw, 22.7368px); }
   /* 11px labels that take one text line (1.4 x the .cols font size) */
   .lab { margin-top: min(1.75vw, 25.2px); font-size: 11px; line-height: min(1.75vw, 25.2px); }
-  /* The text is 38 lines tall. The shapes run two lines past it, into the empty space below. */
-  .tower { height: calc(38 * 1.4em); }
+  .tower { height: calc(40 * 1.4em); }
   .leg-1 .lab { margin-top: 0; }
   .shape { display: block; height: 18.2em; }
   .s1 { float: left; clear: left; width: 47.771%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 15.38%, 16.95% 100.00%, 0% 100%); }
@@ -151,7 +150,7 @@ h1 { margin: 0; font: inherit; }
   .lab { margin-top: min(6.05367vw, 24.158px); line-height: min(6.05367vw, 24.158px); }
   .zz { --n: 35; }
   .zz .zl, .zz .zr { width: 20%; }
-  .leg-1 { --n: 25; }
+  .leg-1 { --n: 26; }
   .leg-2, .leg-3 { --n: 15; }
 }
 
