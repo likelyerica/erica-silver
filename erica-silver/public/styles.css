@@ -28,6 +28,7 @@
 body { margin: 0; background: #fff; color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 p { margin: 0; }
 .in { text-indent: 1em; }
+.nb { white-space: nowrap; }
 
 a, h1 { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -92,20 +93,23 @@ h1 { margin: 0; font: inherit; }
 /* Web: third column leans from top left to bottom right */
 @media screen and (min-width: 1280px) {
   /* Page, gaps and text all scale together, so the fitted line breaks stay the same. */
-  .page { width: 94.7368vw; max-width: 1364.21px; padding-inline: min(3.15789vw, 45.4737px); }
-  .cols { column-gap: min(1.57895vw, 22.7368px); font-size: min(1.25vw, 18px); }
-  .rest { column-gap: min(1.57895vw, 22.7368px); }
+  .page { --gap: min(1.57895vw, 22.7368px); width: 94.7368vw; max-width: 1364.21px; padding-inline: min(3.15789vw, 45.4737px); }
+  /* The first two columns share 46% and the third takes 54%, so all three end on the same line. */
+  .cols { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: var(--gap); font-size: min(1.25vw, 18px); }
+  .rest { column-gap: var(--gap); }
+  /* The same column edges as the essay */
+  .head, .foot { grid-template-columns: repeat(2, calc(23% - .73 * var(--gap))) repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
   /* 11px labels that take one text line (1.4 x the .cols font size) */
   .lab { margin-top: min(1.75vw, 25.2px); font-size: 11px; line-height: min(1.75vw, 25.2px); }
   .tower { height: calc(40 * 1.4em); }
   .leg-1 .lab { margin-top: 0; }
   .shape { display: block; height: 18.2em; }
-  .s1 { float: left; clear: left; width: 47.771%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 15.38%, 16.95% 100.00%, 0% 100%); }
-  .s2 { float: right; clear: right; width: 27.229%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 5.41% 15.38%, 35.14% 100.00%, 100% 100%); }
-  .s3 { float: left; clear: left; height: 19.6em; width: 18.398%; shape-outside: polygon(0% 0%, 44.00% 0.00%, 100.00% 100.00%, 0% 100%); }
-  .s4 { float: right; clear: right; height: 19.6em; width: 17.662%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 58.33% 100.00%, 100% 100%); }
-  .s5 { float: left; clear: left; width: 27.965%; shape-outside: polygon(0% 0%, 65.79% 0.00%, 92.11% 76.92%, 100.00% 100.00%, 0% 100%); }
-  .s6 { float: right; clear: right; width: 46.030%; shape-outside: polygon(100% 0%, 84.01% 0.00%, 100.00% 76.92%, 0.00% 100.00%, 100% 100%); }
+  .s1 { float: left; clear: left; width: 56.409%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 15.38%, 11.08% 100.00%, 0% 100%); }
+  .s2 { float: right; clear: right; width: 21.591%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 5.26% 15.38%, 34.21% 100.00%, 100% 100%); }
+  .s3 { float: left; clear: left; height: 19.6em; width: 14.205%; shape-outside: polygon(0% 0%, 44.00% 0.00%, 100.00% 100.00%, 0% 100%); }
+  .s4 { float: right; clear: right; height: 19.6em; width: 14.205%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 56.00% 100.00%, 100% 100%); }
+  .s5 { float: left; clear: left; width: 21.591%; shape-outside: polygon(0% 0%, 65.79% 0.00%, 94.74% 84.62%, 100.00% 100.00%, 0% 100%); }
+  .s6 { float: right; clear: right; width: 49.318%; shape-outside: polygon(100% 0%, 87.33% 0.00%, 100.00% 84.62%, 0.00% 100.00%, 100% 100%); }
 }
 
 /* Mobile design, used for every window below the web layout: one column where the first two paragraphs
@@ -128,7 +132,7 @@ h1 { margin: 0; font: inherit; }
   .zz, .leg { display: flow-root; }
   .leg { margin-top: 1.42105em; }
   .zz { --n: 28; }
-  .leg-1 { --n: 20; }
+  .leg-1 { --n: 26; }
   .leg-2, .leg-3 { --n: 12; }
   .zl, .zr { display: block; width: 19.4%; height: calc(var(--n) * 1.42105em); }
   .zl { float: left; }
@@ -150,7 +154,7 @@ h1 { margin: 0; font: inherit; }
   .lab { margin-top: min(6.05367vw, 24.158px); line-height: min(6.05367vw, 24.158px); }
   .zz { --n: 35; }
   .zz .zl, .zz .zr { width: 20%; }
-  .leg-1 { --n: 26; }
+  .leg-1 { --n: 34; }
   .leg-2, .leg-3 { --n: 15; }
 }
 
