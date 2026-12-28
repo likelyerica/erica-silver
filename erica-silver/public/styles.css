@@ -97,15 +97,15 @@ h1 { margin: 0; font: inherit; }
   .rest { column-gap: min(1.57895vw, 22.7368px); }
   /* 11px labels that take one text line (1.4 x the .cols font size) */
   .lab { margin-top: min(1.75vw, 25.2px); font-size: 11px; line-height: min(1.75vw, 25.2px); }
-  .tower { height: calc(44 * 1.4em); }
+  .tower { height: calc(45 * 1.4em); }
   .leg-1 .lab { margin-top: 0; }
   .shape { display: block; height: 21em; }
-  .s1 { float: left; clear: left; width: 49.661%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 20.00%, 14.93% 100.00%, 0% 100%); }
-  .s2 { float: right; clear: right; width: 25.339%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 7.32% 20.00%, 36.59% 100.00%, 100% 100%); }
-  .s3 { float: left; clear: left; height: 19.6em; width: 16.069%; shape-outside: polygon(0% 0%, 46.15% 0.00%, 100.00% 100.00%, 0% 100%); }
-  .s4 { float: right; clear: right; height: 19.6em; width: 16.069%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 53.85% 100.00%, 100% 100%); }
-  .s5 { float: left; clear: left; width: 25.339%; shape-outside: polygon(0% 0%, 63.41% 0.00%, 92.68% 80.00%, 100.00% 100.00%, 0% 100%); }
-  .s6 { float: right; clear: right; width: 47.439%; shape-outside: polygon(100% 0%, 84.37% 0.00%, 100.00% 80.00%, 0.00% 100.00%, 100% 100%); }
+  .s1 { float: left; clear: left; width: 49.709%; shape-outside: polygon(0% 0%, 100.00% 0.00%, 0.00% 20.00%, 14.54% 100.00%, 0% 100%); }
+  .s2 { float: right; clear: right; width: 25.291%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 7.14% 20.00%, 35.71% 100.00%, 100% 100%); }
+  .s3 { float: left; clear: left; width: 16.259%; shape-outside: polygon(0% 0%, 44.44% 0.00%, 100.00% 100.00%, 0% 100%); }
+  .s4 { float: right; clear: right; width: 16.259%; shape-outside: polygon(100% 0%, 0.00% 0.00%, 55.56% 100.00%, 100% 100%); }
+  .s5 { float: left; clear: left; width: 25.291%; shape-outside: polygon(0% 0%, 64.29% 0.00%, 92.86% 80.00%, 100.00% 100.00%, 0% 100%); }
+  .s6 { float: right; clear: right; width: 47.439%; shape-outside: polygon(100% 0%, 84.77% 0.00%, 100.00% 80.00%, 0.00% 100.00%, 100% 100%); }
 }
 
 /* Mobile design, used for every window below the web layout: one column where the first two paragraphs
@@ -128,7 +128,7 @@ h1 { margin: 0; font: inherit; }
   .zz, .leg { display: flow-root; }
   .leg { margin-top: 1.42105em; }
   .zz { --n: 28; }
-  .leg-1 { --n: 25; }
+  .leg-1 { --n: 26; }
   .leg-2, .leg-3 { --n: 12; }
   .zl, .zr { display: block; width: 19.4%; height: calc(var(--n) * 1.42105em); }
   .zl { float: left; }
@@ -150,7 +150,7 @@ h1 { margin: 0; font: inherit; }
   .lab { margin-top: min(6.05367vw, 24.158px); line-height: min(6.05367vw, 24.158px); }
   .zz { --n: 35; }
   .zz .zl, .zz .zr { width: 20%; }
-  .leg-1 { --n: 33; }
+  .leg-1 { --n: 34; }
   .leg-2, .leg-3 { --n: 15; }
 }
 
