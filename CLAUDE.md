@@ -1,10 +1,11 @@
 # Erica Silver portfolio
 
-One static page in plain HTML and CSS, with no build step. The only script is the New York clock.
+One static page in plain HTML and CSS, with no build step. The only script on the page is the New York clock.
 
 - `erica-silver/public/index.html`: all copy. The last-updated date is in the footer.
 - `erica-silver/public/styles.css`: all layout.
 - `erica-silver/public/fonts/`: subset Newsreader and Inter, with their licenses.
+- `erica-silver/worker.js`: runs on Cloudflare before every request and redirects `www.ericasilver.com` to `ericasilver.com`.
 - `erica-silver/wrangler.jsonc`: Cloudflare configuration. Everything in `public/` is served, so keep notes out of it.
 
 Merging to `main` deploys the site.
